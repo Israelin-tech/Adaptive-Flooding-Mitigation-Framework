@@ -6,18 +6,18 @@ GitHub-ready research prototype based on the supplied patent application
 ## Implemented workflow
 
 1. SmartAdapt Ledger (SAL) nodes collect synthetic network telemetry and switch
-   between high-performance and energy-saving modes.
+between high-performance and energy-saving modes.
 2. A local hash-chained SmartAdapt Ledger stores tamper-evident telemetry and
-   remediation records.
+remediation records.
 3. DyADT preprocesses telemetry, selects influential features dynamically,
-   detects anomalies, and adjusts sensitivity using temporal and Geo-IP context.
-   VPN observations are handled without depending solely on Geo-IP.
+detects anomalies, and adjusts sensitivity using temporal and Geo-IP context.
+VPN observations are handled without depending solely on Geo-IP.
 4. Threats are classified as high, medium, or low severity.
 5. Severity-specific smart-contract actions are simulated.
 6. SAL self-healing and periodic DyADT retraining are demonstrated.
 7. A Streamlit dashboard displays metrics, detections and remediation logs.
 
-> **Prototype limitation:** This is a research demonstration, not a production
+> \*\*Prototype limitation:\*\* This is a research demonstration, not a production
 > cloud security system. The ledger is a local hash chain, not a distributed
 > consensus blockchain or Hyperledger Fabric deployment. Remediation is
 > simulated: the program does not block real IP addresses, modify firewall
@@ -26,9 +26,9 @@ GitHub-ready research prototype based on the supplied patent application
 
 ## Requirements
 
-- Python 3.10+
-- Windows, Linux or macOS
-- VS Code recommended
+* Python 3.10+
+* Windows, Linux or macOS
+* VS Code recommended
 
 ## Install
 
@@ -36,13 +36,13 @@ GitHub-ready research prototype based on the supplied patent application
 
 ```powershell
 py -3.11 -m venv .venv
-.venv\Scripts\Activate.ps1
+.venv\\Scripts\\Activate.ps1
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
 If PowerShell blocks activation, use Command Prompt:
-` .venv\Scripts\activate.bat `
+`.venv\\Scripts\\activate.bat`
 
 ### Linux/macOS
 
@@ -56,15 +56,16 @@ pip install -r requirements.txt
 ## Run the model
 
 ```bash
-python run_experiment.py
+python run\_experiment.py
 ```
 
 Generated files are saved in `data/runtime/`:
-- `experiment_events.csv`
-- `detection_results.csv`
-- `remediation_log.csv`
-- `ledger.jsonl`
-- `summary.json`
+
+* `experiment\_events.csv`
+* `detection\_results.csv`
+* `remediation\_log.csv`
+* `ledger.jsonl`
+* `summary.json`
 
 Launch the dashboard:
 
@@ -84,14 +85,14 @@ python -m unittest discover -s tests -v
 ## Repository layout
 
 ```text
-patent_flooding_mitigation/
+patent\_flooding\_mitigation/
 ├── app.py
-├── run_experiment.py
+├── run\_experiment.py
 ├── requirements.txt
 ├── README.md
 ├── .gitignore
-├── src/patent_model/
-│   ├── __init__.py
+├── src/patent\_model/
+│   ├── \_\_init\_\_.py
 │   ├── config.py
 │   ├── traffic.py
 │   ├── sal.py
@@ -99,29 +100,28 @@ patent_flooding_mitigation/
 │   ├── dyadt.py
 │   ├── remediation.py
 │   └── pipeline.py
-├── tests/test_core.py
+├── tests/test\_core.py
 └── data/runtime/.gitkeep
 ```
 
 ## Patent-to-code mapping
 
-| Amended claim / drawing concept | Prototype file |
-|---|---|
-| SAL node telemetry collection | `sal.py`, `traffic.py` |
-| High-performance / energy-saving modes | `sal.py` |
-| SmartAdapt Ledger and embedded contract-template concept | `ledger.py`, `remediation.py` |
-| DyADT preprocessing and dynamic feature selection | `dyadt.py` |
-| Temporal and Geo-IP sensitivity adjustment | `dyadt.py` |
-| VPN-aware feature handling | `dyadt.py` |
-| High / medium / low severity | `dyadt.py` |
-| Severity-based remediation | `remediation.py` |
-| Self-healing SAL node demonstration | `sal.py`, `pipeline.py` |
-| Event-triggered and periodic retraining | `dyadt.py`, `pipeline.py` |
-| Monitoring loop and dashboard | `pipeline.py`, `app.py` |
+|Amended claim / drawing concept|Prototype file|
+|-|-|
+|SAL node telemetry collection|`sal.py`, `traffic.py`|
+|High-performance / energy-saving modes|`sal.py`|
+|SmartAdapt Ledger and embedded contract-template concept|`ledger.py`, `remediation.py`|
+|DyADT preprocessing and dynamic feature selection|`dyadt.py`|
+|Temporal and Geo-IP sensitivity adjustment|`dyadt.py`|
+|VPN-aware feature handling|`dyadt.py`|
+|High / medium / low severity|`dyadt.py`|
+|Severity-based remediation|`remediation.py`|
+|Self-healing SAL node demonstration|`sal.py`, `pipeline.py`|
+|Event-triggered and periodic retraining|`dyadt.py`, `pipeline.py`|
+|Monitoring loop and dashboard|`pipeline.py`, `app.py`|
 
 The patent's DyADT terminology is represented here by a decision-tree-based
-prototype with adaptive feature selection. The supplied claim text does not
-require that this exact internal ML implementation be used.
+prototype with adaptive feature selection. 
 
 ## GitHub upload
 
@@ -137,15 +137,5 @@ git remote add origin https://github.com/YOUR-USERNAME/adaptive-flooding-attack-
 git push -u origin main
 ```
 
-Replace `YOUR-USERNAME` with your GitHub username. Do not commit passwords,
-API keys, confidential datasets or private prosecution documents.
 
-## Research evaluation guidance
 
-Report precision, recall, F1-score, false-positive rate, detection latency,
-ledger verification status and resource overhead across repeated runs. Do not
-present synthetic demonstration metrics as real-world cloud performance.
-For a publication-quality evaluation, validate using a suitable public dataset
-or an authorized isolated cloud testbed, document preprocessing, avoid
-train/test leakage (prefer time- or source-separated splits), and compare
-against baseline detectors.
